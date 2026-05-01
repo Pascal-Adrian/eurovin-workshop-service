@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from db import Base, get_settings
+import auth.models  # noqa: F401 — registers User with Base.metadata
+import business.models  # noqa: F401 — registers BusinessDetails with Base.metadata
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
