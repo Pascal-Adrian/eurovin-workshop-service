@@ -13,6 +13,17 @@ services:
     ports:
       - "5432:5432"
 
+  redis:
+    image: redis:8
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    ports:
+      - "5540:5540"
+
   adminer:
     image: adminer
     restart: unless-stopped
