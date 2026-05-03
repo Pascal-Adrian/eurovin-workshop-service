@@ -7,7 +7,7 @@ _settings = get_settings()
 
 
 def send_verification_email(to_email: str, token: str) -> None:
-    verify_url = f"{_settings.app_base_url}/auth/verify-email?token={token}"
+    verify_url = f"{_settings.app_base_url}/verify-email?token={token}"
 
     msg = MIMEText(f"Click the link below to verify your email:\n\n{verify_url}")
     msg["Subject"] = "Verify your email"
