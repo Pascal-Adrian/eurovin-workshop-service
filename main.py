@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from admin.router import AdminRouter
 from auth.router import AuthRouter
 from business.router import BusinessRouter
+from clients.router import ClientsRouter
 from health.router import HealthRouter
 from settings import get_settings
 
@@ -50,4 +51,5 @@ async def security_headers_middleware(request: Request, call_next):
 app.include_router(HealthRouter)
 app.include_router(AuthRouter)
 app.include_router(BusinessRouter)
+app.include_router(ClientsRouter)
 app.include_router(AdminRouter)
