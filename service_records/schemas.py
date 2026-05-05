@@ -13,6 +13,7 @@ class ExternalRecord(BaseModel):
     date: datetime.date
     vin: str
     service_action_codes: list[int]
+    mileage: int | None = None
 
 
 class PartInRecord(BaseModel):

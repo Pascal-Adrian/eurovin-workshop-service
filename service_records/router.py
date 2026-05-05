@@ -62,7 +62,7 @@ def _join_records(
         for i, ext in enumerate(external_records):
             if i in used:
                 continue
-            if ext.date == loc.date and sorted(ext.service_action_codes) == local_codes:
+            if ext.date == loc.date and sorted(ext.service_action_codes) == local_codes and ext.mileage == loc.odometer:
                 matched = ext
                 used.add(i)
                 break
@@ -116,7 +116,7 @@ async def create_service_record(
 
     await db.flush()
 
-    await external.post_record(record.date, car.vin, record.codes or [])
+    await external.post_record(record.date, car.vin, record.codes or [], record.odometer)
 
     await db.commit()
     await db.refresh(record)

@@ -27,7 +27,7 @@ async def get_service_actions() -> list[dict]:
     return response.json()
 
 
-async def post_record(date: datetime.date, vin: str, codes: list[int]) -> None:
+async def post_record(date: datetime.date, vin: str, codes: list[int], mileage: int) -> None:
     async with _client() as client:
         try:
             response = await client.post(
@@ -36,6 +36,7 @@ async def post_record(date: datetime.date, vin: str, codes: list[int]) -> None:
                     "date": date.isoformat(),
                     "vin": vin,
                     "service_action_codes": codes,
+                    "mileage": mileage,
                 },
             )
             response.raise_for_status()
