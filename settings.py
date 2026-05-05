@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     smtp_password: str
     app_base_url: str
 
+    records_service_url: str
+    records_service_api_key: SecretStr
+
     @field_validator("jwt_secret")
     @classmethod
     def validate_jwt_secret(cls, v: SecretStr) -> SecretStr:
