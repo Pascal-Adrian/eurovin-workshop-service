@@ -33,7 +33,7 @@ class ClientUpdate(BaseModel):
         return v
 
 
-class ClientResponse(BaseModel):
+class ClientSummary(BaseModel):
     id: uuid.UUID
     full_name: str
     phone: str
@@ -41,3 +41,8 @@ class ClientResponse(BaseModel):
     created_at: datetime.datetime
 
     model_config = {"from_attributes": True}
+
+
+class ClientResponse(ClientSummary):
+    cars_count: int
+    service_records_count: int
