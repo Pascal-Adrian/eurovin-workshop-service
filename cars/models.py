@@ -1,6 +1,7 @@
 import uuid6
 from db import Base
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Uuid, func
+from sqlalchemy.orm import relationship
 
 
 class Car(Base):
@@ -24,6 +25,7 @@ class Car(Base):
         nullable=True,
         index=True,
     )
+    owner = relationship("Client", foreign_keys=[owner_id], lazy="raise")
     created_at = Column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

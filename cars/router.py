@@ -2,6 +2,7 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.dependencies import require_approved_user
@@ -40,7 +41,7 @@ async def list_cars(
     db: AsyncSession = Depends(get_async_db),
 ):
     result = await db.execute(
-        select(Car).where(Car.user_id == current_user.id)
+        select(Car).where(Car.user_id == current_user.id).options(selectinload(Car.owner))
     )
     return result.scalars().all()
 
@@ -52,7 +53,7 @@ async def get_car(
     db: AsyncSession = Depends(get_async_db),
 ):
     result = await db.execute(
-        select(Car).where(Car.id == car_id, Car.user_id == current_user.id)
+        select(Car).where(Car.id == car_id, Car.user_id == current_user.id).options(selectinload(Car.owner))
     )
     car = result.scalar_one_or_none()
     if car is None:
@@ -87,8 +88,11 @@ async def update_car(
         setattr(car, field, value)
 
     await db.commit()
-    await db.refresh(car)
-    return car
+
+    result = await db.execute(
+        select(Car).where(Car.id == car_id).options(selectinload(Car.owner))
+    )
+    return result.scalar_one()
 
 
 @CarsRouter.delete("/{car_id}", status_code=status.HTTP_204_NO_CONTENT)

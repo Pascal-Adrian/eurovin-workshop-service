@@ -2,6 +2,8 @@ import uuid
 
 from pydantic import BaseModel, Field
 
+from clients.schemas import ClientResponse
+
 
 class CarCreate(BaseModel):
     vin: str = Field(min_length=17, max_length=17)
@@ -29,5 +31,6 @@ class CarResponse(BaseModel):
     year: int
     mileage: int
     owner_id: uuid.UUID | None
+    owner: ClientResponse | None
 
     model_config = {"from_attributes": True}
