@@ -10,6 +10,8 @@ from db import Base, get_settings
 import auth.models  # noqa: F401 — registers User with Base.metadata
 import business.models  # noqa: F401 — registers BusinessDetails with Base.metadata
 import clients.models  # noqa: F401 — registers Client with Base.metadata
+import stations.models  # noqa: F401 — registers Station with Base.metadata
+import workers.models  # noqa: F401 — registers Worker with Base.metadata
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
