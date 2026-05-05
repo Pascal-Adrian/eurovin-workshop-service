@@ -116,6 +116,9 @@ async def create_service_record(
 
     await db.flush()
 
+    if record.odometer > car.mileage:
+        car.mileage = record.odometer
+
     await external.post_record(record.date, car.vin, record.codes or [], record.odometer)
 
     await db.commit()
@@ -198,6 +201,14 @@ async def update_service_record(
 
     for field, value in data.items():
         setattr(record, field, value)
+
+    if "odometer" in data:
+        car_result = await db.execute(
+            select(Car).where(Car.id == record.car_id, Car.user_id == current_user.id)
+        )
+        car = car_result.scalar_one_or_none()
+        if car is not None and data["odometer"] > car.mileage:
+            car.mileage = data["odometer"]
 
     if parts_input is not None:
         await db.execute(
