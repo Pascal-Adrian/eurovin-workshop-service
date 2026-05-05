@@ -8,3 +8,4 @@ authlib ~= 1.7.0
 bcrypt ~= 5.0.0
 uuid6 ~= 2024.1.12
 redis[hiredis] ~= 7.4.0
+httpx ~= 0.28.0
