@@ -1,3 +1,4 @@
+import datetime
 import re
 import uuid
 
@@ -37,5 +38,6 @@ class ClientResponse(BaseModel):
     full_name: str
     phone: str
     email: str
+    created_at: datetime.datetime
 
     model_config = {"from_attributes": True}

@@ -1,14 +1,16 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.dependencies import require_approved_user
 from auth.models import User
+from cars.models import Car
 from clients.models import Client
 from clients.schemas import ClientCreate, ClientResponse, ClientUpdate
 from db import get_async_db
+from service_records.models import ServiceRecord, ServiceRecordPart
 
 ClientsRouter = APIRouter(prefix="/clients", tags=["Clients"])
 
@@ -86,6 +88,27 @@ async def delete_client(
     client = result.scalar_one_or_none()
     if client is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+
+    car_ids_result = await db.execute(
+        select(Car.id).where(Car.owner_id == client_id, Car.user_id == current_user.id)
+    )
+    car_ids = car_ids_result.scalars().all()
+
+    if car_ids:
+        record_ids_result = await db.execute(
+            select(ServiceRecord.id).where(ServiceRecord.car_id.in_(car_ids))
+        )
+        record_ids = record_ids_result.scalars().all()
+
+        if record_ids:
+            await db.execute(
+                delete(ServiceRecordPart).where(ServiceRecordPart.service_record_id.in_(record_ids))
+            )
+            await db.execute(
+                delete(ServiceRecord).where(ServiceRecord.id.in_(record_ids))
+            )
+
+        await db.execute(delete(Car).where(Car.id.in_(car_ids)))
 
     await db.delete(client)
     await db.commit()
